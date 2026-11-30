@@ -1,116 +1,75 @@
 import React, { useState } from "react";
-import "../css/Navbar.css";
-import {
-  MDBContainer,
-  MDBNavbar,
-  MDBNavbarToggler,
-  MDBNavbarNav,
-  MDBIcon,
-  MDBCollapse,
-} from "mdb-react-ui-kit";
 import { NavLink } from "react-router-dom";
-import banner from "../assets/home-images/THAVAPPUTHALVI-TEXT.png";
-import logo from "../assets/home-images/THAVAPUTHALVI  LOGO.png";
+import { useLanguage } from "../context/LanguageContext";
+import { SITE_CONTENT } from "../data/siteContent";
 
-function Navbar() {
-  const [showNavCentred, setShowNavCentred] = useState(false);
-  const navBarStyleContainer = {
-    backgroundColor: "#D90166",
-    color: "white",
-  };
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { lang, setLang } = useLanguage();
+  const content = SITE_CONTENT[lang];
 
-  const navBarStyle = {
-    paddingTop: "15px",
-    paddingBottom: "15px",
-    backgroundColor: "#D90166",
-    marginBottom: "400px",
-  };
-
-  //it will shirnk navs ecach time when it is clicked.
-  const closeNavbar = () => {
-    setShowNavCentred(false);
-  };
-
-  //thats why put it in another funtion to prevent shrinking.
-  const handleNavLinkClick = () => {
-    closeNavbar();
+  const handleLinkClick = () => {
+    setMenuOpen(false);
   };
 
   return (
-    <MDBNavbar
-      expand="lg"
-      dark
-      className="navbar"
-      style={navBarStyle}
-      fixed="top"
-    >
-      <MDBContainer fluid>
-        <NavLink
-          to="/"
-          style={navBarStyleContainer}
-          className="brand"
-          onClick={handleNavLinkClick}
-        >
-          <img
-            style={{ padding: "5px" }}
-            src={logo}
-            height="55"
-            width="55"
-            alt="logo"
-          />
-          <img
-            style={{ padding: "5px" }}
-            src={banner}
-            height="50"
-            width="150"
-            alt="banner"
-          />
+    <header className="site-header">
+      <div className="site-container site-nav-inner">
+        <NavLink to="/" className="site-brand" onClick={handleLinkClick}>
+          <span className="site-brand-name">{content.brand.shortName}</span>
+          <span className="site-brand-tag">{content.brand.headline}</span>
         </NavLink>
 
-        <MDBNavbarToggler
-          type="button"
-          data-target="#navbarCenteredExample"
-          aria-controls="navbarCenteredExample"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-          onClick={() => setShowNavCentred(!showNavCentred)}
-        >
-          <MDBIcon icon="bars" fas />
-        </MDBNavbarToggler>
-        <MDBCollapse
-          navbar
-          show={showNavCentred}
-          id="navbarCenteredExample"
-          className="justify-content-center"
-        >
-          <MDBNavbarNav
-            fullWidth={false}
-            className="mb-2 mb-lg-0"
-            onClick={handleNavLinkClick}
+        <nav aria-label="Primary navigation">
+          <ul className={`site-nav-links ${menuOpen ? "open" : ""}`}>
+            {content.nav.map((item) => (
+              <li key={item.path}>
+                <NavLink
+                  to={item.path}
+                  end={Boolean(item.end)}
+                  className={({ isActive }) =>
+                    `site-nav-link ${isActive ? "active" : ""}`
+                  }
+                  onClick={handleLinkClick}
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="nav-actions">
+          <div className="lang-toggle" role="group" aria-label="Language switcher">
+            <button
+              type="button"
+              className={`lang-toggle-btn ${lang === "en" ? "active" : ""}`}
+              onClick={() => setLang("en")}
+              aria-pressed={lang === "en"}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              className={`lang-toggle-btn ${lang === "ta" ? "active" : ""}`}
+              onClick={() => setLang("ta")}
+              aria-pressed={lang === "ta"}
+            >
+              தமிழ்
+            </button>
+          </div>
+
+          <button
+            type="button"
+            className="nav-mobile-toggle"
+            aria-expanded={menuOpen}
+            aria-label="Toggle navigation menu"
+            onClick={() => setMenuOpen((prev) => !prev)}
           >
-            <NavLink to="/" className="pe-3">
-              Home
-            </NavLink>
-            <NavLink to="/Niruvanar" className="pe-3">
-              Founder
-            </NavLink>
-            <NavLink to="/Ithazhgal" className="pe-3">
-              Tamil Magazine
-            </NavLink>
-            <NavLink to="/Publication" className="pe-3">
-              Publication
-            </NavLink>
-            <NavLink to="/Pengal-Amaipu" className="pe-3">
-              Rural Women Empowerment
-            </NavLink>
-            <NavLink to="/Contact" className="pe-3">
-              Contact
-            </NavLink>
-          </MDBNavbarNav>
-        </MDBCollapse>
-      </MDBContainer>
-    </MDBNavbar>
+            <i className={`fas ${menuOpen ? "fa-times" : "fa-bars"}`} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </header>
   );
 }
-
-export default Navbar;

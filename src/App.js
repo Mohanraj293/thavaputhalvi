@@ -1,64 +1,49 @@
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import Home from "./components/Home";
-import Aasiriyarkuzhu from "./components/Aasiriyar-kuzhu";
-import PengalAmaippu from "./components/PengalAmaippu";
-import Ithazgal from "./components/Ithazgal";
-import Nigazhvugal from "./components/Nigazhvugal";
-import Nirvagam from "./components/Nirvagam";
-import PageNotFound from "./components/PageNotFound";
+import React from "react";
+import { BrowserRouter as Router, Navigate, Route, Routes } from "react-router-dom";
+import { LanguageProvider } from "./context/LanguageContext";
 import AppLayout from "./components/AppLayout";
-import Niruvanar from "./components/Niruvanar";
-import Publication from "./components/Publication";
-import Contact from "./components/Contact";
+import PageNotFound from "./components/PageNotFound";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Leadership from "./pages/Leadership";
+import Initiatives from "./pages/Initiatives";
+import Impact from "./pages/Impact";
+import Publications from "./pages/Publications";
+import Media from "./pages/Media";
+import Gallery from "./pages/Gallery";
+import Contact from "./pages/Contact";
 
 function App() {
   return (
-    <div className="App">
+    <LanguageProvider>
       <Router>
         <Routes>
           <Route path="/" element={<AppLayout />}>
-            <Route index element={<Home title="தவப்புதல்வி" />}></Route>
-            <Route
-              path="/Nirvagam"
-              element={<Nirvagam title="நிர்வாகம்" />}
-            ></Route>
-            <Route
-              path="/Niruvanar"
-              element={<Niruvanar title="நிறுவனர்" />}
-            ></Route>
-            <Route
-              path="/Aasiriyar-Kuzhu"
-              element={<Aasiriyarkuzhu title="ஆசிரியர்-குழு" />}
-            ></Route>
-            <Route
-              path="/Ithazhgal"
-              element={<Ithazgal title="இதழ்கள்" />}
-            ></Route>
-            <Route
-              path="/Nigalvugal"
-              element={<Nigazhvugal title="நிகழ்வுகள்" />}
-            ></Route>
-            <Route
-              path="/Pengal-Amaipu"
-              element={<PengalAmaippu title="பெண்கள்அமைப்பு" />}
-            ></Route>
-            <Route
-              path="/Publication"
-              element={<Publication title="Publication" />}
-            ></Route>
-            <Route
-              path="/Contact"
-              element={<Contact title="Contact" />}
-            ></Route>
+            <Route index element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/leadership" element={<Leadership />} />
+            <Route path="/initiatives" element={<Initiatives />} />
+            <Route path="/impact" element={<Impact />} />
+            <Route path="/publications" element={<Publications />} />
+            <Route path="/media" element={<Media />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/contact" element={<Contact />} />
+
+            {/* Legacy route redirects so existing links remain functional */}
+            <Route path="/Niruvanar" element={<Navigate to="/about" replace />} />
+            <Route path="/Nirvagam" element={<Navigate to="/initiatives#trust" replace />} />
+            <Route path="/Pengal-Amaipu" element={<Navigate to="/initiatives#thavaputhalvi" replace />} />
+            <Route path="/Ithazhgal" element={<Navigate to="/media#magazine" replace />} />
+            <Route path="/Aasiriyar-Kuzhu" element={<Navigate to="/media#editorial-board" replace />} />
+            <Route path="/Nigalvugal" element={<Navigate to="/gallery" replace />} />
+            <Route path="/Publication" element={<Navigate to="/publications" replace />} />
+            <Route path="/Contact" element={<Navigate to="/contact" replace />} />
+
+            <Route path="*" element={<PageNotFound />} />
           </Route>
-          <Route
-            exact
-            path="*"
-            element={<PageNotFound title="தவறான பதிவு" />}
-          ></Route>
         </Routes>
       </Router>
-    </div>
+    </LanguageProvider>
   );
 }
 

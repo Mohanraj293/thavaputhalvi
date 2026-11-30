@@ -1,59 +1,96 @@
 import React from "react";
-import { MDBFooter, MDBContainer, MDBIcon, MDBBtn } from "mdb-react-ui-kit";
+import { Link } from "react-router-dom";
+import { useLanguage } from "../context/LanguageContext";
+import { PUBLIC_CONTACT, SITE_CONTENT } from "../data/siteContent";
 
-export default function App() {
-  const footerStyle = {
-    backgroundColor: "#D90166",
-    color: "white",
-    marginTop: "auto",
-  };
+export default function Footer() {
+  const { lang } = useLanguage();
+  const content = SITE_CONTENT[lang];
+
   return (
-    <MDBFooter className=" text-center text-white" style={footerStyle}>
-      <MDBContainer className="p-4 pb-0">
-        <section className="mb-4">
-          <MDBBtn
-            floating
-            className="m-2"
-            style={{ backgroundColor: "#3b5998" }}
-            href="https://www.facebook.com/subathra.chelladurai"
-            target="_blank"
-            role="button"
-          >
-            <MDBIcon size="lg" fab icon="facebook-f" />
-          </MDBBtn>
-          <MDBBtn
-            floating
-            className="m-2"
-            style={{ backgroundColor: "#25d366" }}
-            href="https://wa.me/+919585212775"
-            target="_blank"
-            role="button"
-          >
-            <MDBIcon size="lg" fab icon="whatsapp" />
-          </MDBBtn>
+    <footer className="site-footer">
+      <div className="site-container">
+        <div className="footer-grid">
+          <div>
+            <h2 className="footer-heading">{content.brand.name}</h2>
+            <p style={{ marginBottom: "14px", maxWidth: "420px" }}>
+              {content.footer.tagline}
+            </p>
+            <p style={{ fontSize: "0.86rem", color: "#a3a3a3", marginBottom: "18px" }}>
+              {content.footer.trustNote}
+            </p>
+            <div style={{ display: "flex", gap: "10px" }}>
+              <a
+                className="social-pill"
+                href={PUBLIC_CONTACT.facebook}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Facebook"
+              >
+                <i className="fab fa-facebook-f" aria-hidden="true" />
+              </a>
+              <a
+                className="social-pill"
+                href={PUBLIC_CONTACT.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="WhatsApp"
+              >
+                <i className="fab fa-whatsapp" aria-hidden="true" />
+              </a>
+              <a
+                className="social-pill"
+                href={PUBLIC_CONTACT.youtube}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="YouTube"
+              >
+                <i className="fab fa-youtube" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
 
-          <MDBBtn
-            floating
-            className="m-2"
-            style={{ backgroundColor: "#c00" }}
-            href="https://www.youtube.com/drsubathrachelladurai"
-            target="_blank"
-            role="button"
-          >
-            <MDBIcon size="lg" fab icon="youtube" />
-          </MDBBtn>
-        </section>
-      </MDBContainer>
+          <div>
+            <h2 className="footer-heading">{content.footer.quickLinksTitle}</h2>
+            <ul className="footer-links">
+              {content.nav.map((item) => (
+                <li key={item.path}>
+                  <Link to={item.path}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-      <div
-        className="text-center p-3"
-        style={{ backgroundColor: "rgba(0, 0, 0, 0.2)" }}
-      >
-        © {new Date().getFullYear()} Copyright
-        <a className="text-white" href="https://subathrachelladurai.in/">
-          : OF BY AND FOR YOU TRUST
-        </a>
+          <div>
+            <h2 className="footer-heading">{content.footer.connectTitle}</h2>
+            <ul className="footer-links">
+              <li>
+                <a href={PUBLIC_CONTACT.mobileHref}>{PUBLIC_CONTACT.mobileDisplay}</a>
+              </li>
+              <li>
+                <a href={`mailto:${PUBLIC_CONTACT.emailPrimary}`}>
+                  {PUBLIC_CONTACT.emailPrimary}
+                </a>
+              </li>
+              <li style={{ color: "#d4d4d4", fontSize: "0.92rem" }}>
+                {content.brand.location}
+              </li>
+            </ul>
+            <div style={{ marginTop: "18px" }}>
+              <Link to="/contact" className="btn-orange" style={{ padding: "10px 18px", fontSize: "0.8rem" }}>
+                {content.home.heroButtons.speak}
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <span>
+            © {new Date().getFullYear()} {content.footer.copyright}
+          </span>
+          <span>{content.brand.brandLine}</span>
+        </div>
       </div>
-    </MDBFooter>
+    </footer>
   );
 }
